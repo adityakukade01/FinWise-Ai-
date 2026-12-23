@@ -1,0 +1,6 @@
+{
+  "name": "FinWise AI",
+  "description": "Your Pocket Money. Your Future. Your Power. A mobile-first personal finance, pocket money planner, and financial literacy companion for Indian students with Google Sheets sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

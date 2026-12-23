@@ -1,0 +1,106 @@
+Build "FinWise AI", a complete, mobile-first web app using React, TypeScript,
+Vite and Tailwind CSS, to push to GitHub and deploy on Vercel. It is a
+prototype to test an idea: help Indian students plan their pocket money, save
+towards goals and learn finance from zero.
+Tagline: "Your Pocket Money. Your Future. Your Power."
+
+RULES
+- Frontend only. No database, Supabase, Firebase, backend, API, AI API, login,
+  signup, payments or bank connections.
+- All data is sample data in src/data, held in React state. Save user changes
+  in localStorage; the app must still work if localStorage is unavailable.
+  Add a "Reset demo data" button.
+- Include package.json and .gitignore. Add only the dependencies you use
+  (Recharts, Lucide React, Framer Motion), with compatible versions, so that a
+  clean "npm install" and "npm run build" succeed with no flags. Do not add
+  esbuild as a direct dependency.
+- Calculate every total, balance and percentage from the data; never hardcode
+  results. Show money in Indian format (Rs symbol, e.g. ₹1,00,000).
+
+SAMPLE DATA
+- Monthly pocket money ₹5,000 (an income transaction).
+- This month's expenses, ₹2,000 in total: Food 800, Travel 400, Education 300,
+  Entertainment 200, Shopping 200, Bills 100.
+- Available balance = income - expenses (₹3,000).
+- Goals: New Laptop ₹60,000 (saved 500), Emergency Fund ₹10,000 (saved 300),
+  New Smartphone ₹20,000 (saved 200), College Expenses ₹5,000 (saved 0).
+  Total savings = sum of saved amounts (₹1,000). Money saved in goals is
+  tracked separately and is not an expense.
+- Transaction: id, type (income|expense), amount, category, date, description.
+- Goal: id, name, target, saved, targetDate.
+
+PAGES
+1. Dashboard: "Hey, Student! 👋", "Small steps today. A stronger financial
+   future tomorrow.", daily quote and money tip, four cards (pocket money,
+   expenses, balance, savings), income vs expenses chart, spending donut,
+   budget and savings progress, recent transactions, learning progress and
+   market preview.
+2. Pocket Money Planner (the main feature; make it the most impressive):
+   a wizard titled "Make Your Money Work Smarter", subtitle "Tell us how much
+   money you have. Let's create a financial plan."
+   a. Money available after expenses.
+   b. Student or working professional, existing savings, emergency fund, main
+      goal, when the money is needed, investing knowledge.
+   c. Split into Savings 40%, Emergency Fund 20%, Investment Education 20%,
+      Personal Goals 20%. Answers may adjust it, with a short reason. Amounts
+      are editable, whole rupees, and must add up to the available money;
+      show what is left or over.
+   d. A card explaining why each category matters.
+   e. Future savings simulator: monthly amount, years, assumed return; shows
+      contributions, hypothetical growth, final value and a chart.
+3. Transactions: add, edit, delete, search, filter by category and date, sort
+   by date or amount.
+4. Budget: Food, Travel, Education, Shopping, Entertainment, Bills, Other.
+   Editable limits, add expense, spent, remaining, progress bars, overspending
+   warnings and a breakdown chart. Spent comes from the transactions.
+5. Goals: create, edit, delete, add money, target date, progress %, animation
+   and completion message.
+6. Learn: introduction to investing, stock market, shares, mutual funds, SIP,
+   index funds, Nifty 50, Sensex, inflation, compound interest,
+   diversification, risk vs return, emergency funds, saving vs investing.
+   Each has a simple explanation, Indian example, illustration, takeaways,
+   short quiz and completion tick.
+7. Market Pulse: NIFTY 50, SENSEX, BANK NIFTY, NIFTY IT with value, % change,
+   previous close, market status and chart. Watchlist: Reliance, TCS, Infosys,
+   HDFC Bank, ICICI Bank, ITC. Use made-up numbers, show "DEMO DATA - live
+   market data is not connected" and never present them as live.
+8. SIP Calculator: monthly amount, years, assumed yearly return (default ₹500,
+   10 years, 10%). Show invested, returns, final value, growth chart and a
+   comparison of several rates. Monthly rate r = yearly/12, months n:
+   value = P × ((1+r)^n - 1)/r × (1+r); if r is 0, value = P × n.
+9. Coach: chat with prewritten answers, labelled "Demo Financial Coach - AI
+   provider not connected." Suggested questions: How should I manage ₹1,000?
+   What is SIP? What is an emergency fund? How does compound interest work?
+   What is the stock market? How can students save money? Give a polite
+   fallback for other questions.
+10. Challenges: save your first ₹1,000, 7-day savings, 30-day spending
+    awareness, track expenses for 7 days, finish 5 lessons, learn 5 stock
+    market concepts. Progress, badges, streaks and encouraging messages.
+
+NAVIGATION
+Desktop: left sidebar with logo. Phones: bottom bar (Home, Planner, +,
+Learn, More); "More" opens the other pages. "+" adds a transaction.
+
+UI STYLE
+- Dark navy glassmorphism: background #071426 and #0B1F38, glass
+  rgba(255,255,255,0.06) with border rgba(255,255,255,0.12), accents #38BDF8,
+  #2DD4BF, #34D399, text #F8FAFC and #94A3B8. Font: Inter.
+- Rounded glass cards, soft glows, animated counters and charts, smooth
+  transitions and toasts; respect reduced motion. Limit blur layers.
+- Readable contrast, tap targets of at least 44px, works from 320px wide up to
+  desktop with no sideways page scrolling.
+
+BEHAVIOUR
+- Validate all forms and confirm before deleting.
+- Provide empty states and success/error toasts. Lazy-load pages.
+- No dead or fake buttons.
+- Show in the footer: "FinWise AI is an educational platform for financial
+  literacy and budgeting support. It is not a registered investment adviser and
+  does not provide personalized investment recommendations. All market data and
+  financial simulations should be interpreted according to their displayed data
+  labels and assumptions."
+- Label planner splits and growth figures as educational examples; returns are
+  not guaranteed.
+
+FINISH
+Run the type check and production build and fix every error before replying.
